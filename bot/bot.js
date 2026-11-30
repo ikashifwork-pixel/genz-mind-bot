@@ -21,7 +21,9 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 loadEnv(path.join(ROOT, ".env"));
 
 const TOKEN = process.env.BOT_TOKEN || "";
-const PUBLIC_URL = (process.env.PUBLIC_URL || "").replace(/\/$/, "");
+/* Render (and similar PaaS) expose their public origin as RENDER_EXTERNAL_URL,
+   so the menu button works without hardcoding the generated hostname. */
+const PUBLIC_URL = (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/$/, "");
 const LOCAL_API = `http://127.0.0.1:${process.env.PORT || 8080}`;
 const BOT_API = `https://api.telegram.org/bot${TOKEN}`;
 

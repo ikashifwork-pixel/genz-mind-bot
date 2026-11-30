@@ -45,8 +45,9 @@ function loadConfig() {
   const cfg = JSON.parse(raw);
 
   cfg.telegram.botToken = process.env.BOT_TOKEN || cfg.telegram.botToken || "";
-  cfg.telegram.webAppUrl = process.env.PUBLIC_URL || cfg.telegram.webAppUrl || "";
-  cfg.server.publicUrl = process.env.PUBLIC_URL || cfg.server.publicUrl || "";
+  const publicUrl = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "";
+  cfg.telegram.webAppUrl = publicUrl || cfg.telegram.webAppUrl || "";
+  cfg.server.publicUrl = publicUrl || cfg.server.publicUrl || "";
   cfg.server.port = Number(process.env.PORT || cfg.server.port || 8080);
   if (process.env.ADS_PER_UNLOCK) cfg.ads.adsPerUnlock = Number(process.env.ADS_PER_UNLOCK) || cfg.ads.adsPerUnlock;
   cfg.devMode = process.env.DEV_MODE === "false" ? false : true;
