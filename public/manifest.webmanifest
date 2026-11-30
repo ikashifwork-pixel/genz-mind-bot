@@ -1,0 +1,15 @@
+{
+  "name": "Genz Mind Bot",
+  "short_name": "Genz Mind",
+  "description": "Free BUY/SELL signals with full technical and fundamental analysis.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7efe5",
+  "theme_color": "#f7efe5",
+  "icons": [
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-1024.png", "sizes": "1024x1024", "type": "image/png", "purpose": "any" }
+  ]
+}

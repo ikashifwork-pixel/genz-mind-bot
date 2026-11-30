@@ -1,0 +1,93 @@
+{
+  "app": {
+    "name": "Genz Mind Bot",
+    "shortName": "GENZ MIND",
+    "tagline": "Free signals with full technical + fundamental analysis",
+    "channel": "",
+    "support": "",
+    "disclaimerVersion": 1
+  },
+  "server": {
+    "port": 8080,
+    "publicUrl": ""
+  },
+  "telegram": {
+    "botToken": "",
+    "webAppUrl": "",
+    "botUsername": ""
+  },
+  "ads": {
+    "enabled": true,
+    "provider": "monetag",
+    "sdkUrl": "https://libtl.com/sdk.js",
+    "zones": {
+      "rewarded": "12369741",
+      "interstitial": "",
+      "inApp": "",
+      "banner": ""
+    },
+    "adsPerUnlock": 1,
+    "cooldownSeconds": 0,
+    "sessionCap": 16,
+    "unlockMinutes": 0,
+    "extraAdOnRefresh": false,
+    "bannerEnabled": true,
+    "houseAd": {
+      "enabled": true,
+      "icon": "🎁",
+      "title": "Genz Mind Bot",
+      "text": "Free signals, funded by short ads. Join our Telegram for daily setups.",
+      "cta": "Continue",
+      "url": ""
+    }
+  },
+  "coins": {
+    "enabled": true,
+    "adReward": 6,
+    "adCooldownSeconds": 20,
+    "adDailyCap": 12,
+    "dailyBonus": 5,
+    "referralInviter": 30,
+    "referralInvitee": 15,
+    "unlockSingleCost": 3,
+    "unlockAllCost": 10,
+    "unlockMinutes": 10
+  },
+  "signals": {
+    "minConfidence": 55,
+    "neutralBand": 9,
+    "maxPerHourPerUser": 90,
+    "topCount": 4
+  },
+  "symbols": [
+    { "id": "EURUSD", "label": "EUR/USD", "kind": "forex", "base": "EUR", "quote": "USD", "digits": 5, "pip": 0.0001, "flag": "🇪🇺🇺🇸", "yahoo": "EURUSD=X", "tv": "FX_IDC:EURUSD", "swiss": "EUR/USD" },
+    { "id": "GBPUSD", "label": "GBP/USD", "kind": "forex", "base": "GBP", "quote": "USD", "digits": 5, "pip": 0.0001, "flag": "🇬🇧🇺🇸", "yahoo": "GBPUSD=X", "tv": "FX_IDC:GBPUSD", "swiss": "GBP/USD" },
+    { "id": "USDJPY", "label": "USD/JPY", "kind": "forex", "base": "USD", "quote": "JPY", "digits": 3, "pip": 0.01, "flag": "🇺🇸🇯🇵", "yahoo": "USDJPY=X", "tv": "FX_IDC:USDJPY", "swiss": "USD/JPY" },
+    { "id": "AUDUSD", "label": "AUD/USD", "kind": "forex", "base": "AUD", "quote": "USD", "digits": 5, "pip": 0.0001, "flag": "🇦🇺🇺🇸", "yahoo": "AUDUSD=X", "tv": "FX_IDC:AUDUSD", "swiss": "AUD/USD" },
+    { "id": "USDCAD", "label": "USD/CAD", "kind": "forex", "base": "USD", "quote": "CAD", "digits": 5, "pip": 0.0001, "flag": "🇺🇸🇨🇦", "yahoo": "USDCAD=X", "tv": "FX_IDC:USDCAD", "swiss": "USD/CAD" },
+    { "id": "USDCHF", "label": "USD/CHF", "kind": "forex", "base": "USD", "quote": "CHF", "digits": 5, "pip": 0.0001, "flag": "🇺🇸🇨🇭", "yahoo": "USDCHF=X", "tv": "FX_IDC:USDCHF", "swiss": "USD/CHF" },
+    { "id": "NZDUSD", "label": "NZD/USD", "kind": "forex", "base": "NZD", "quote": "USD", "digits": 5, "pip": 0.0001, "flag": "🇳🇿🇺🇸", "yahoo": "NZDUSD=X", "tv": "FX_IDC:NZDUSD", "swiss": "NZD/USD" },
+    { "id": "EURJPY", "label": "EUR/JPY", "kind": "forex", "base": "EUR", "quote": "JPY", "digits": 3, "pip": 0.01, "flag": "🇪🇺🇯🇵", "yahoo": "EURJPY=X", "tv": "FX_IDC:EURJPY", "swiss": "EUR/JPY" },
+    { "id": "GBPJPY", "label": "GBP/JPY", "kind": "forex", "base": "GBP", "quote": "JPY", "digits": 3, "pip": 0.01, "flag": "🇬🇧🇯🇵", "yahoo": "GBPJPY=X", "tv": "FX_IDC:GBPJPY", "swiss": "GBP/JPY" },
+    { "id": "XAUUSD", "label": "Gold / USD", "kind": "metal", "base": "XAU", "quote": "USD", "digits": 2, "pip": 0.1, "flag": "🥇🇺🇸", "yahoo": "GC=F", "tv": "FX_IDC:XAUUSD", "swiss": "XAU/USD" },
+    { "id": "BTCUSD", "label": "Bitcoin / USD", "kind": "crypto", "base": "BTC", "quote": "USD", "digits": 2, "pip": 1, "flag": "₿🇺🇸", "yahoo": "BTC-USD", "binance": "BTCUSDT" },
+    { "id": "ETHUSD", "label": "Ethereum / USD", "kind": "crypto", "base": "ETH", "quote": "USD", "digits": 2, "pip": 0.1, "flag": "Ξ🇺🇸", "yahoo": "ETH-USD", "binance": "ETHUSDT" },
+    { "id": "SOLUSD", "label": "Solana / USD", "kind": "crypto", "base": "SOL", "quote": "USD", "digits": 3, "pip": 0.01, "flag": "◎🇺🇸", "yahoo": "SOL-USD", "binance": "SOLUSDT" },
+    { "id": "XRPUSD", "label": "XRP / USD", "kind": "crypto", "base": "XRP", "quote": "USD", "digits": 5, "pip": 0.0001, "flag": "✕🇺🇸", "yahoo": "XRP-USD", "binance": "XRPUSDT" },
+    { "id": "DOGEUSD", "label": "Dogecoin / USD", "kind": "crypto", "base": "DOGE", "quote": "USD", "digits": 5, "pip": 0.00001, "flag": "Ð🇺🇸", "yahoo": "DOGE-USD", "binance": "DOGEUSDT" }
+  ],
+  "timeframes": ["1m", "5m", "15m", "1h", "4h", "1d"],
+  "news": {
+    "enabled": true,
+    "maxItems": 30,
+    "feeds": [
+      { "url": "https://www.fxstreet.com/rss/news", "tag": "forex" },
+      { "url": "https://www.investing.com/rss/news_1.rss", "tag": "forex" },
+      { "url": "https://www.investing.com/rss/news_25.rss", "tag": "commodities" },
+      { "url": "https://cointelegraph.com/rss", "tag": "crypto" },
+      { "url": "https://www.coindesk.com/arc/outboundfeeds/rss/", "tag": "crypto" }
+    ],
+    "calendarUrl": "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+    "calendarRiskMinutes": 45
+  }
+}

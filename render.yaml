@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: genz-mind-bot
+    runtime: node
+    plan: free
+    buildCommand: "echo no build step"
+    startCommand: "node scripts/run-all.mjs"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEV_MODE
+        value: "false"
+      - key: ADS_PER_UNLOCK
+        value: "1"
+      - key: BOT_TOKEN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false

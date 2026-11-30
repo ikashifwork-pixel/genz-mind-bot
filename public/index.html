@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#f7efe5" />
+  <meta name="description" content="Genz Mind Bot - free trading analysis with technical and fundamental checks" />
+  <title>Genz Mind Bot</title>
+  <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+  <link rel="apple-touch-icon" href="/icon-512.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="/ads.config.js"></script>
+</head>
+<body>
+  <div class="orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="app">
+    <!-- ================= top bar ================= -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo"><img src="/icon-512.png" alt="Genz Mind" /></div>
+        <div class="brand-text">
+          <div class="brand-name">GENZ MIND</div>
+          <div class="brand-sub">free signals · full analysis</div>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="live-pill"><span class="dot"></span><span>LIVE</span></div>
+        <button class="avatar" id="userBtn" aria-label="profile">G</button>
+      </div>
+    </header>
+
+    <div class="demo-banner hidden" id="demoBanner">DEMO DATA — live feed unreachable</div>
+
+    <main class="main">
+      <!-- ================= binary view ================= -->
+      <section class="view active" id="view-binary" data-tab="binary">
+        <div class="view-head">
+          <h2>Binary</h2>
+          <button class="ghost-btn" data-scan="binary">⚡ Top setups</button>
+        </div>
+        <div class="segmented" id="seg-binary" data-tab="binary">
+          <button class="seg-btn active" data-mode="real">Real market</button>
+          <button class="seg-btn" data-mode="otc">OTC</button>
+        </div>
+        <div class="mode-note hidden" id="note-binary"></div>
+        <div class="assets" id="assets-binary"></div>
+        <div class="tfs" id="tfs-binary"></div>
+        <div class="signal-wrap" id="signalWrap-binary"></div>
+        <div class="ad-banner" id="adBanner-binary"></div>
+        <p class="foot-note">
+          Binary signals show <b>BUY</b> or <b>SELL</b> only. Educational analysis, not financial advice.
+          <button class="link-btn" data-open-guide="risk">Risk rules</button>
+        </p>
+      </section>
+
+      <!-- ================= forex view ================= -->
+      <section class="view" id="view-forex" data-tab="forex">
+        <div class="view-head">
+          <h2>Forex</h2>
+          <button class="ghost-btn" data-scan="forex">⚡ Top setups</button>
+        </div>
+        <div class="assets" id="assets-forex"></div>
+        <div class="tfs" id="tfs-forex"></div>
+        <div class="signal-wrap" id="signalWrap-forex"></div>
+        <div class="ad-banner" id="adBanner-forex"></div>
+        <p class="foot-note">
+          Gold and major FX pairs. Analysis runs on closed candles from free public feeds.
+          <button class="link-btn" data-open-guide="risk">Risk rules</button>
+        </p>
+      </section>
+
+      <!-- ================= crypto view ================= -->
+      <section class="view" id="view-crypto" data-tab="crypto">
+        <div class="view-head">
+          <h2>Crypto</h2>
+          <button class="ghost-btn" data-scan="crypto">⚡ Top setups</button>
+        </div>
+        <div class="segmented" id="seg-crypto" data-tab="crypto">
+          <button class="seg-btn active" data-market="spot">Spot</button>
+          <button class="seg-btn" data-market="futures">Futures</button>
+        </div>
+        <div class="mode-note hidden" id="note-crypto"></div>
+        <div class="assets" id="assets-crypto"></div>
+        <div class="tfs" id="tfs-crypto"></div>
+        <div class="signal-wrap" id="signalWrap-crypto"></div>
+        <div class="ad-banner" id="adBanner-crypto"></div>
+        <p class="foot-note">
+          Spot and USDT-M perpetual futures. Leverage can wipe a balance fast.
+          <button class="link-btn" data-open-guide="risk">Risk rules</button>
+        </p>
+      </section>
+
+      <!-- ================= news view ================= -->
+      <section class="view" id="view-news">
+        <div class="view-head">
+          <h2>Market news</h2>
+          <button class="ghost-btn" id="newsRefresh">↻</button>
+        </div>
+        <div id="newsList" class="news-list"></div>
+      </section>
+
+      <!-- ================= guide view ================= -->
+      <section class="view" id="view-guide">
+        <div class="view-head"><h2>How it works</h2></div>
+
+        <article class="card prose">
+          <h3>What this app does</h3>
+          <p>
+            Genz Mind reads <b>closed candles</b> from free public market feeds and scores the market with
+            independent checks. Every check has a weight, so the total is auditable instead of invented.
+          </p>
+          <ul>
+            <li><b>Trend:</b> higher-timeframe EMA20/EMA50 + price location</li>
+            <li><b>Momentum:</b> MACD, RSI, stochastic, EMA stack</li>
+            <li><b>Volatility:</b> Bollinger Bands, ATR regime, ADX trend strength</li>
+            <li><b>Price action:</b> engulfing, hammer, shooting star, stars, soldiers/crows, inside bars</li>
+            <li><b>Structure:</b> higher highs / higher lows vs lower highs / lower lows</li>
+            <li><b>Levels:</b> clustered swing support &amp; resistance</li>
+            <li><b>Smart money:</b> fair value gaps (FVG) and demand / supply order blocks</li>
+            <li><b>Volume:</b> relative volume expansion vs the last 20 bars</li>
+            <li><b>Fundamentals:</b> RSS news sentiment + high-impact economic calendar filter</li>
+          </ul>
+          <p>
+            A <b>BUY</b> means the checks lean bullish (price up). A <b>SELL</b> means they lean bearish
+            (price down). This is a binary setup, so there are only two sides.
+            When the checks conflict, the app says <b>WAIT</b> — that is a real answer, not a bug.
+          </p>
+        </article>
+
+        <article class="card prose">
+          <h3>Three markets</h3>
+          <ul>
+            <li><b>Binary:</b> real-market and OTC modes, timeframes 1m / 5m / 15m, BUY or SELL only.</li>
+            <li><b>Forex:</b> gold and major currency pairs across every timeframe.</li>
+            <li><b>Crypto:</b> spot and USDT-M perpetual futures from Binance.</li>
+          </ul>
+          <p class="muted">Every mode runs the same engine; only the weights and data source change.</p>
+        </article>
+
+        <article class="card prose">
+          <h3>Timeframe → expiry</h3>
+          <table class="table">
+            <thead><tr><th>Analysis</th><th>Suggested expiry</th><th>Style</th></tr></thead>
+            <tbody>
+              <tr><td>M1</td><td>1–2 min</td><td>Scalp (noisy)</td></tr>
+              <tr><td>M5</td><td>5–10 min</td><td>Fast intraday</td></tr>
+              <tr><td>M15</td><td>15 min</td><td>Intraday</td></tr>
+              <tr><td>H1</td><td>1 hour</td><td>Swing intraday</td></tr>
+              <tr><td>H4</td><td>4 hours</td><td>Swing</td></tr>
+              <tr><td>D1</td><td>1 day</td><td>Position</td></tr>
+            </tbody>
+          </table>
+          <p class="muted">Short expiries are closer to a coin flip. Higher timeframes have cleaner structure but slower payouts.</p>
+        </article>
+
+        <article class="card prose">
+          <h3>About Quotex OTC pairs</h3>
+          <p>
+            Quotex “OTC” assets are priced by the broker’s own feed. No free API exposes those exact prices,
+            so the <b>OTC</b> mode analyses the <b>real interbank / exchange market</b> for the same pair and
+            weights it for range conditions.
+          </p>
+          <p>
+            Use it as a <b>bias</b>: if the real market is strongly bullish, an OTC <b>BUY</b> has the same
+            directional context. It is not the broker’s tick data and it cannot be. The app always labels
+            OTC signals as a proxy so you are never misled.
+          </p>
+        </article>
+
+        <article class="card prose" id="risk">
+          <h3>Risk rules</h3>
+          <ol>
+            <li>Risk a fixed <b>1–2%</b> of your balance per trade. Never more.</li>
+            <li>Never martingale a losing trade.</li>
+            <li>Skip signals inside the news blackout window.</li>
+            <li>One or two setups per session is enough.</li>
+            <li>Judge the method over <b>100+ trades</b>, not five.</li>
+            <li>If you are new, use a demo account first.</li>
+          </ol>
+          <p class="warn">
+            Nobody can guarantee a binary-options win. An app that promises 90%+ is lying to you.
+            This one shows its checks so you can decide.
+          </p>
+        </article>
+
+        <article class="card prose">
+          <h3>My tracked signals</h3>
+          <p class="muted">Mark what actually happened. The stats are yours, not a marketing number.</p>
+          <div id="historyStats" class="stats-row"></div>
+          <div id="historyList" class="history-list"></div>
+        </article>
+
+        <p class="foot-note" id="buildNote"></p>
+      </section>
+    </main>
+
+    <!-- ================= bottom nav ================= -->
+    <nav class="bottomnav">
+      <button class="nav-btn active" data-view="binary">
+        <span class="nav-ico">🎯</span><span>Binary</span>
+      </button>
+      <button class="nav-btn" data-view="forex">
+        <span class="nav-ico">💱</span><span>Forex</span>
+      </button>
+      <button class="nav-btn" data-view="crypto">
+        <span class="nav-ico">₿</span><span>Crypto</span>
+      </button>
+      <button class="nav-btn" data-view="news">
+        <span class="nav-ico">📰</span><span>News</span>
+      </button>
+      <button class="nav-btn" data-view="guide">
+        <span class="nav-ico">📚</span><span>Guide</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ================= scan modal ================= -->
+  <div class="modal hidden" id="scanModal">
+    <div class="modal-card scan-modal">
+      <div class="scan-head">
+        <h2 id="scanTitle">Top setups</h2>
+        <button class="ghost-btn" id="scanClose" aria-label="close">✕</button>
+      </div>
+      <div class="tfs" id="scanTfs"></div>
+      <div id="scanList" class="scan-list"></div>
+    </div>
+  </div>
+
+  <!-- ================= disclaimer gate ================= -->
+  <div class="modal hidden" id="disclaimerModal">
+    <div class="modal-card">
+      <div class="modal-icon">⚠️</div>
+      <h2>Read this first</h2>
+      <ul class="modal-list">
+        <li>This app gives <b>educational market analysis</b>, not financial advice.</li>
+        <li>Binary options and leverage can lose <b>your entire balance</b>.</li>
+        <li>No signal is guaranteed. Past behaviour does not predict the future.</li>
+        <li>You are responsible for every trade you place.</li>
+      </ul>
+      <button class="primary-btn" id="acceptDisclaimer">I understand — continue</button>
+      <p class="tiny muted">18+ only. If gambling is harming you, stop and seek help.</p>
+    </div>
+  </div>
+
+  <!-- ================= blocked (not from Telegram) ================= -->
+  <div class="modal hidden" id="blockedModal">
+    <div class="modal-card">
+      <div class="modal-icon">🔐</div>
+      <h2>Open from Telegram</h2>
+      <p class="muted" id="blockedText">This Mini App must be opened from the Genz Mind bot.</p>
+      <a class="primary-btn hidden" id="blockedLink" href="#" target="_blank" rel="noopener">Open the bot</a>
+      <button class="ghost-btn" id="blockedRetry">Retry</button>
+    </div>
+  </div>
+
+  <!-- ================= ad modal (house / loading) ================= -->
+  <div class="modal hidden" id="adModal">
+    <div class="modal-card ad-card">
+      <div class="ad-tag">ADVERTISEMENT</div>
+      <div id="adModalBody" class="ad-body"></div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="/ads.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

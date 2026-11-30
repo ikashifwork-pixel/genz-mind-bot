@@ -1,0 +1,18 @@
+{
+  "name": "genz-mind-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Genz Mind Bot - Telegram Mini App for free Quotex-style trading signals with full technical + fundamental analysis and Monetag ads",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "bot": "node bot/bot.js",
+    "dev": "node server/index.js",
+    "logo": "node scripts/make-logo.mjs",
+    "test": "node scripts/selftest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
