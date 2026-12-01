@@ -1,0 +1,10 @@
+# Never upload local secrets or runtime state to the serverless platform.
+.env
+.env.*
+!.env.example
+data/
+state/
+logs/
+*.log
+node_modules/
+.vercel/

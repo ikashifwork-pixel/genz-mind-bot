@@ -45,9 +45,19 @@ function loadConfig() {
   const cfg = JSON.parse(raw);
 
   cfg.telegram.botToken = process.env.BOT_TOKEN || cfg.telegram.botToken || "";
-  const publicUrl = process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "";
+  /* On Vercel the platform knows its own origin, so prefer it over a stale
+     PUBLIC_URL that may have been left over from a local tunnel. */
+  const vercelHost =
+    process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || "";
+  const publicUrl =
+    (process.env.VERCEL && vercelHost ? `https://${vercelHost}` : "") ||
+    process.env.PUBLIC_URL ||
+    process.env.RENDER_EXTERNAL_URL ||
+    "";
   cfg.telegram.webAppUrl = publicUrl || cfg.telegram.webAppUrl || "";
   cfg.server.publicUrl = publicUrl || cfg.server.publicUrl || "";
+  cfg.telegram.botUsername =
+    process.env.BOT_USERNAME || cfg.telegram.botUsername || "genz_mind_signals_bot";
   cfg.server.port = Number(process.env.PORT || cfg.server.port || 8080);
   if (process.env.ADS_PER_UNLOCK) cfg.ads.adsPerUnlock = Number(process.env.ADS_PER_UNLOCK) || cfg.ads.adsPerUnlock;
   cfg.devMode = process.env.DEV_MODE === "false" ? false : true;
