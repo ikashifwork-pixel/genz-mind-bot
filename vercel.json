@@ -1,0 +1,19 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/[...route].js": {
+      "includeFiles": ["genz.config.json"],
+      "maxDuration": 30
+    },
+    "api/telegram.js": {
+      "includeFiles": ["genz.config.json"],
+      "maxDuration": 30
+    }
+  },
+  "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [{ "key": "cache-control", "value": "no-store" }]
+    }
+  ]
+}

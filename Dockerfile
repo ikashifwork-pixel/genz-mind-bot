@@ -5,9 +5,13 @@ WORKDIR /app
 # No npm dependencies to install — copy the app as-is.
 COPY . .
 
-ENV NODE_ENV=production
-ENV PORT=8080
+# Hugging Face Docker Spaces run the container as UID 1000.
+RUN addgroup -g 1000 app && adduser -u 1000 -G app -D app && chown -R app:app /app
+USER app
 
-EXPOSE 8080
+ENV NODE_ENV=production
+ENV PORT=7860
+
+EXPOSE 7860
 
 CMD ["node", "scripts/run-all.mjs"]

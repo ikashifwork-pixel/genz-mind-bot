@@ -21,10 +21,20 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 loadEnv(path.join(ROOT, ".env"));
 
 const TOKEN = process.env.BOT_TOKEN || "";
-/* Render (and similar PaaS) expose their public origin as RENDER_EXTERNAL_URL,
-   so the menu button works without hardcoding the generated hostname. */
-const PUBLIC_URL = (process.env.PUBLIC_URL || process.env.RENDER_EXTERNAL_URL || "").replace(/\/$/, "");
-const LOCAL_API = `http://127.0.0.1:${process.env.PORT || 8080}`;
+/* PaaS platforms expose their public origin automatically, so the menu
+   button works without hardcoding the generated hostname. */
+const VERCEL_HOST =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL || "";
+const PUBLIC_URL = (
+  process.env.PUBLIC_URL ||
+  process.env.RENDER_EXTERNAL_URL ||
+  (VERCEL_HOST ? `https://${VERCEL_HOST}` : "")
+).replace(/\/$/, "");
+/* Serverless: call the deployed origin. Local: talk to localhost directly. */
+const LOCAL_API =
+  process.env.VERCEL && PUBLIC_URL
+    ? PUBLIC_URL
+    : `http://127.0.0.1:${process.env.PORT || 8080}`;
 const BOT_API = `https://api.telegram.org/bot${TOKEN}`;
 
 if (!TOKEN) {
@@ -170,7 +180,7 @@ function startKeyboard() {
   return { inline_keyboard: rows };
 }
 
-async function handleUpdate(update) {
+export async function handleUpdate(update) {
   try {
     if (update.callback_query) {
       const cq = update.callback_query;
@@ -312,7 +322,7 @@ async function handleUpdate(update) {
 /*  Boot                                                               */
 /* ------------------------------------------------------------------ */
 
-async function boot() {
+export async function applyBranding() {
   try {
     const me = await tg("getMe");
     log(`bot @${me.username} connected`);
@@ -350,6 +360,10 @@ async function boot() {
   } catch (err) {
     log("boot warning:", err.message);
   }
+}
+
+export async function boot() {
+  await applyBranding();
 
   let offset = 0;
   let backoff = 1000;
@@ -370,9 +384,15 @@ async function boot() {
   }
 }
 
-process.on("SIGINT", () => {
-  log("bot stopped");
-  process.exit(0);
-});
+/* Poll only when this file is the entry point. On serverless platforms the
+   webhook handler imports `handleUpdate` instead. */
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-boot();
+if (isDirectRun) {
+  process.on("SIGINT", () => {
+    log("bot stopped");
+    process.exit(0);
+  });
+  boot();
+}

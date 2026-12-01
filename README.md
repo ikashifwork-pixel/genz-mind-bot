@@ -1,3 +1,13 @@
+---
+title: Genz Mind Bot
+emoji: 🧠
+colorFrom: indigo
+colorTo: pink
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Genz Mind Bot 🧠📈
 
 Telegram **Mini App + bot** jo **free BUY / SELL signals** deta hai — poora technical aur

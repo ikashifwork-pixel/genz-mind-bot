@@ -105,7 +105,8 @@ const cfg0 = getConfig();
 const PORT = cfg0.server.port;
 const DEV_MODE = cfg0.devMode;
 const SECRET = process.env.SESSION_SECRET || "genz-mind-dev-secret-change-me";
-const wallets = new WalletStore(path.join(ROOT, "data", "wallets.json"));
+const WALLET_DIR = process.env.VERCEL ? path.join("/tmp", "genz-data") : path.join(ROOT, "data");
+const wallets = new WalletStore(path.join(WALLET_DIR, "wallets.json"));
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
@@ -131,6 +132,19 @@ function json(res, status, payload) {
 }
 
 async function readJson(req, limit = 1_000_000) {
+  /* Serverless platforms (Vercel) parse the JSON body before handing the
+     request to the function, so the raw stream may already be consumed. */
+  if (req.body !== undefined) {
+    if (req.body && typeof req.body === "object") return req.body;
+    if (typeof req.body === "string" && req.body.trim()) {
+      try {
+        return JSON.parse(req.body);
+      } catch {
+        return {};
+      }
+    }
+  }
+
   return new Promise((resolve, reject) => {
     let size = 0;
     const chunks = [];
@@ -576,7 +590,7 @@ function serveStatic(pathname, req, res) {
 /*  Server                                                             */
 /* ------------------------------------------------------------------ */
 
-const server = http.createServer(async (req, res) => {
+export async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || "localhost"}`);
 
   if (req.method === "OPTIONS") {
@@ -612,28 +626,37 @@ const server = http.createServer(async (req, res) => {
     log("API error", url.pathname, err.message);
     return json(res, 500, { error: err.message || "Server error" });
   }
-});
+}
 
-server.listen(PORT, () => {
-  const cfg = getConfig();
-  const line = "=".repeat(58);
-  console.log("");
-  console.log(`  ${line}`);
-  console.log(`   GENZ MIND BOT  -  Telegram Mini App + signal engine`);
-  console.log(`  ${line}`);
-  console.log(`   Local:      http://localhost:${PORT}`);
-  console.log(`   Symbols:    ${cfg.symbols.length} (${cfg.symbols.slice(0, 5).map((s) => s.id).join(", ")}...)`);
-  console.log(`   Timeframes: ${cfg.timeframes.join(", ")}`);
-  console.log(`   Mode:       ${DEV_MODE ? "DEV - Telegram login optional" : "PRODUCTION - Telegram login required"}`);
-  if (!cfg.telegram.botToken) console.log("   [!] BOT_TOKEN is empty - add it to .env before going live");
-  if (!Object.values(cfg.ads.zones || {}).some(Boolean)) {
-    console.log("   [!] No Monetag zone IDs yet - house ad / instant unlock fallback");
-  }
-  console.log(`  ${line}`);
-  console.log("");
-});
+/* Only bind a port when executed directly. On Vercel the platform imports
+   `handle` and calls it per request instead. */
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 
-process.on("SIGINT", () => {
-  log("shutting down");
-  server.close(() => process.exit(0));
-});
+if (isDirectRun) {
+  const server = http.createServer(handle);
+
+  server.listen(PORT, () => {
+    const cfg = getConfig();
+    const line = "=".repeat(58);
+    console.log("");
+    console.log(`  ${line}`);
+    console.log(`   GENZ MIND BOT  -  Telegram Mini App + signal engine`);
+    console.log(`  ${line}`);
+    console.log(`   Local:      http://localhost:${PORT}`);
+    console.log(`   Symbols:    ${cfg.symbols.length} (${cfg.symbols.slice(0, 5).map((s) => s.id).join(", ")}...)`);
+    console.log(`   Timeframes: ${cfg.timeframes.join(", ")}`);
+    console.log(`   Mode:       ${DEV_MODE ? "DEV - Telegram login optional" : "PRODUCTION - Telegram login required"}`);
+    if (!cfg.telegram.botToken) console.log("   [!] BOT_TOKEN is empty - add it to .env before going live");
+    if (!Object.values(cfg.ads.zones || {}).some(Boolean)) {
+      console.log("   [!] No Monetag zone IDs yet - house ad / instant unlock fallback");
+    }
+    console.log(`  ${line}`);
+    console.log("");
+  });
+
+  process.on("SIGINT", () => {
+    log("shutting down");
+    server.close(() => process.exit(0));
+  });
+}
