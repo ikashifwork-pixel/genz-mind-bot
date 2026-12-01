@@ -623,9 +623,14 @@ export async function handle(req, res) {
   const route = routes[`${req.method} ${url.pathname}`];
   if (!route) return json(res, 404, { error: "Unknown endpoint" });
 
-  /* config + health must be readable before login so the client can
-     discover whether Telegram auth is required at all */
-  const isPublic = url.pathname === "/api/config" || url.pathname === "/api/health";
+  /* These endpoints must be reachable *before* login:
+     - /api/config  -> discover symbols + whether auth is required
+     - /api/health  -> uptime probe
+     - /api/session -> the login endpoint itself (validates Telegram initData) */
+  const isPublic =
+    url.pathname === "/api/config" ||
+    url.pathname === "/api/health" ||
+    url.pathname === "/api/session";
   const auth = isPublic ? { userId: `guest:${clientIp(req)}`, via: "public" } : authenticate(req);
   if (!auth) return json(res, 401, { error: "Open this app from the Telegram bot to continue." });
 

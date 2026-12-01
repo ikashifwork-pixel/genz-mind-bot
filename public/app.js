@@ -957,12 +957,37 @@
       .join("");
   }
 
+  function renderScanLocked(scope) {
+    const host = $("#scanList");
+    if (!host) return;
+    host.innerHTML = `
+      <div class="empty">
+        <div class="e-icon">🔒</div>
+        <h3>Top setups locked</h3>
+        <p>Watch 1 short ad to reveal the strongest ${escapeHtml(TAB_LABEL[scope])} setups.</p>
+        <button class="ghost-btn" id="scanUnlockBtn" style="margin-top:12px">Watch 1 short ad</button>
+      </div>`;
+    $("#scanUnlockBtn")?.addEventListener("click", async () => {
+      await startUnlock(scope);
+      if (isLocked(scope)) renderScanLocked(scope);
+      else renderScan(true);
+    });
+  }
+
   async function renderScan(force = false) {
     const host = $("#scanList");
     if (!host) return;
 
     const scope = state.scan.scope;
     const tab = state.tabs[scope];
+
+    /* Same 1-ad-per-view rule as the signal card: no setup data is shown
+       until this tab has been unlocked. */
+    if (isLocked(scope)) {
+      renderScanLocked(scope);
+      return;
+    }
+
     const cacheKey = `${scope}:${state.scan.tf}:${tab.mode}:${tab.market}`;
 
     if (!force && state.scan.cacheKey === cacheKey && state.scan.at && Date.now() - state.scan.at < 20000) {

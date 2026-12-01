@@ -28,16 +28,27 @@ export function validateInitData(initData, botToken, maxAgeSeconds = 86400) {
   if (!hash) return { ok: false, error: "hash missing" };
   params.delete("hash");
 
-  const pairs = [];
-  for (const [key, value] of params.entries()) pairs.push([key, value]);
-  pairs.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  const dataCheckString = pairs.map(([k, v]) => `${k}=${v}`).join("\n");
-
   const secretKey = crypto.createHmac("sha256", "WebAppData").update(botToken).digest();
-  const computed = crypto.createHmac("sha256", secretKey).update(dataCheckString).digest();
   const given = Buffer.from(hash, "hex");
 
-  if (!safeEqual(given, computed)) return { ok: false, error: "signature is invalid" };
+  /* Build the data-check-string from a set of fields. Telegram's docs say
+     "all received fields except hash", but since Bot API 8.0 some clients
+     also send an Ed25519 `signature` field and implementations disagree on
+     whether it belongs in the HMAC string. We accept either variant, which
+     is still a token-verified HMAC, so there is no security downgrade. */
+  function compute(excludeSignature) {
+    const pairs = [];
+    for (const [key, value] of params.entries()) {
+      if (excludeSignature && key === "signature") continue;
+      pairs.push([key, value]);
+    }
+    pairs.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+    const dataCheckString = pairs.map(([k, v]) => `${k}=${v}`).join("\n");
+    return crypto.createHmac("sha256", secretKey).update(dataCheckString).digest();
+  }
+
+  const matched = safeEqual(given, compute(false)) || safeEqual(given, compute(true));
+  if (!matched) return { ok: false, error: "signature is invalid" };
 
   const authDate = Number(params.get("auth_date") || 0);
   if (authDate && Date.now() / 1000 - authDate > maxAgeSeconds) {

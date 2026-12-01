@@ -116,16 +116,18 @@ function formatSignal(sig) {
 }
 
 function formatTop(list, tf) {
-  if (!list?.length) return `No qualifying setups on ${esc(tf)} right now. That is normal — waiting is a position too.`;
+  if (!list?.length) {
+    return `No qualifying setups on ${esc(tf)} right now. That is normal — waiting is a position too.`;
+  }
+  /* Never expose symbols, directions or confidence in chat. The Mini App is
+     the only place where the actual setups are revealed (after 1 ad). */
   return [
-    `🔥 <b>${list.length} setups found · ${esc(tf.toUpperCase())}</b>`,
+    `🔥 <b>Top setups ready · ${esc(tf.toUpperCase())}</b>`,
     "━━━━━━━━━━━━━━━━━━",
-    ...list.map(
-      (s, i) => `${i + 1}. ${s.flag || ""} <b>${esc(s.label)}</b> — <b>${s.confidence}%</b> confluence`
-    ),
+    `🎯 <b>${list.length}</b> strong setup${list.length > 1 ? "s" : ""} found.`,
+    "🔒 Details are only inside the Mini App.",
+    "Open the app and watch 1 short ad per setup to reveal BUY/SELL, entry, target and invalidation.",
     "",
-    "🔒 Directions are hidden in chat.",
-    "Open the Mini App and watch 1 short ad per signal to see the full call.",
     "⚠️ Educational only — not financial advice.",
   ].join("\n");
 }
